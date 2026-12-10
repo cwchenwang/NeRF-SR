@@ -128,7 +128,6 @@
       <li><a href="#overview" class="toc-link">Overview</a></li>
       <li><a href="#abstract" class="toc-link">Abstract</a></li>
       <li><a href="#comparisons" class="toc-link">Comparisons</a></li>
-      <li><a href="#refinement" class="toc-link">Refinement</a></li>
       <li><a href="#video" class="toc-link">Video</a></li>
       <li><a href="#BibTeX" class="toc-link">BibTeX</a></li>
     </ul>
@@ -295,39 +294,6 @@
               NeRF-SR finds sub-pixel correspondences through
               super-sampling, so details missing in one input view are recovered from neighboring views.
               All videos are 4&times; super-resolution; the real scenes in the bottom row also use the refinement network.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section hero" id="refinement" style="padding-bottom: 0.5rem;">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column">
-          <h2 class="title is-3">Refinement</h2>
-          <div class="comparison-controls-row">
-            <div class="method-pill-group">
-              <div class="method-pill active is-static">Super-sampling only</div>
-              <span class="method-pill-label">vs. + Refinement</span>
-            </div>
-          </div>
-          <div class="compare-grid">
-            <div class="video-compare">
-              <video src="video/leaves/pair_nerfsr_vs_refine.mp4" autoplay loop muted playsinline preload="auto" aria-label="Leaves: NeRF-SR with super-sampling only and with refinement"></video><canvas></canvas>
-            </div>
-            <div class="video-compare">
-              <video src="video/horns/pair_nerfsr_vs_refine.mp4" autoplay loop muted playsinline preload="auto" aria-label="Horns: NeRF-SR with super-sampling only and with refinement"></video><canvas></canvas>
-            </div>
-            <div class="video-compare">
-              <video src="video/flower/pair_nerfsr_vs_refine.mp4" autoplay loop muted playsinline preload="auto" aria-label="Flower: NeRF-SR with super-sampling only and with refinement"></video><canvas></canvas>
-            </div>
-          </div>
-          <div class="content has-text-justified">
-            <p>
-              The refinement network takes the super-sampled result and adds details from relevant patches
-              of one high-resolution reference image.
             </p>
           </div>
         </div>
