@@ -601,3 +601,8 @@ body {
     margin-right: 0;
   }
 }
+
+/* A pill that only names the left side of a comparison (no choice to make). */
+.method-pill.is-static {
+  cursor: default;
+}
