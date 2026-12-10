@@ -1,216 +1,358 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
-<head lang="en">
-    <meta charset="UTF-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="NeRF-SR: High-Quality Neural Radiance Fields using Super-Sampling">
+  <meta property="og:title" content="NeRF-SR" />
+  <meta property="og:description" content="NeRF-SR: High-Quality Neural Radiance Fields using Super-Sampling" />
+  <meta property="og:url" content="https://cwchenwang.github.io/NeRF-SR" />
+  <meta property="og:image" content="https://cwchenwang.github.io/NeRF-SR/img/overview.png" />
+  <meta name="keywords" content="Neural Radiance Fields, Super-Resolution, Novel View Synthesis, Super-Sampling">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>NeRF-SR</title>
+  <title>NeRF-SR</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
 
-    <meta name="description" content="">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
 
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/compare.js"></script>
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SC7YQN2LP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
 
-<!--     <link rel="apple-touch-icon" href="apple-touch-icon.png"> -->
-<!--   <link rel="icon" type="image/png" href="img/seal_icon.png"> -->
-    <!-- Place favicon.ico in the root directory -->
-
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.8.0/codemirror.min.css">
-    <link rel="stylesheet" href="css/app.css">
-
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-
-
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.8.0/codemirror.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/1.5.3/clipboard.min.js"></script>
-    
-    <script src="js/app.js"></script>
-    
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SC7YQN2LP"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-2SC7YQN2LP');
-    </script>
-
+    gtag('config', 'G-2SC7YQN2LP');
+  </script>
 </head>
 
 <body>
-    <div class="container" id="main">
-        <div class="row">
-            <h2 class="col-md-12 text-center">
-                NeRF-SR: High-Quality Neural Radiance Fields using Super-Sampling<br>
-                <small>
-                    ACM Multimedia 2022
-                </small>
-            </h2>
-        </div>
-        <div class="row">
-            <div class="col-md-12 text-center">
-                <ul class="list-inline">
-                    <li>
-                        <a href="https://cwchenwang.github.io/">
-                            Chen Wang
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/">
-                          Xian Wu
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/">
-                          Yuan-Chen Guo
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/">
-                          Song-Hai Zhang
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/">
-                          Yu-Wing Tai
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://cg.cs.tsinghua.edu.cn">
-                          Shi-Min Hu
-                        </a>
-                    </li>
-                </ul>
 
-                <ul class="list-inline">
-                    <li>
-                        Tsinghua University
-                    </li>
-                    <li>
-                        Kuaishou Technology
-                    </li>
-                    <li>
-                        HKUST
-                    </li>
-                </ul>
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered" style="margin-bottom: 0em">
+          <div class="column is-max-desktop has-text-centered">
+            <h1 class="title is-2 publication-title" style="margin-bottom:0rem">
+              <strong>NeRF-SR: High-Quality Neural Radiance Fields using Super-Sampling</strong>
+            </h1>
+          </div>
+        </div>
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://cwchenwang.github.io/">Chen Wang</a><sup>1</sup>&nbsp;&nbsp;&nbsp;&nbsp;
+              </span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=T039R3UAAAAJ&hl=en&oi=ao">Xian Wu</a><sup>2</sup>&nbsp;&nbsp;&nbsp;&nbsp;
+              </span>
+              <span class="author-block">
+                <a href="https://github.com/bennyguo">Yuan-Chen Guo</a><sup>1</sup>&nbsp;&nbsp;&nbsp;&nbsp;
+              </span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=AWtV-EQAAAAJ&hl=en">Song-Hai Zhang</a><sup>1</sup>&nbsp;&nbsp;&nbsp;&nbsp;
+              </span>
+              <span class="author-block">
+                <a href="https://yuwingtai.github.io/">Yu-Wing Tai</a><sup>2,3</sup>&nbsp;&nbsp;&nbsp;&nbsp;
+              </span>
+              <span class="author-block">
+                <a href="https://cg.cs.tsinghua.edu.cn/shimin.htm">Shi-Min Hu</a><sup>1</sup>
+              </span>
             </div>
-        </div>
 
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>Tsinghua University</span>
+              &nbsp;&nbsp;&nbsp;&nbsp;
+              <span class="author-block"><sup>2</sup>Kuaishou Technology</span>
+              &nbsp;&nbsp;&nbsp;&nbsp;
+              <span class="author-block"><sup>3</sup>HKUST</span>
+              <br>
+            </div>
 
-        <div class="row">
-                <div class="col-md-4 col-md-offset-4 text-center">
-                    <ul class="nav nav-pills nav-justified">
-                        <li>
-                            <a href="https://arxiv.org/abs/2112.01759">
-                            <image src="img/nerf-sr_paper_thumbnail.png" height="60px">
-                                <h4><strong>Paper</strong></h4>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="data/supp.pdf">
-                            <image src="img/nerf-sr_supp_thumbnail.png" height="60px">
-                                <h4><strong>Supp</strong></h4>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://youtu.be/c3Yx2nGvi8o">
-                            <image src="img/youtube_icon.png" height="60px"><br>
-                                <h4><strong>Video</strong></h4>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://github.com/cwchenwang/NeRF-SR">
-                            <image src="img/github.png" height="60px">
-                                <h4><strong>Code</strong></h4>
-                            </a>
-                        </li>
-                    </ul>
+            <br>
+            <div class="columns is-centered" style="margin-bottom: 0em">
+              <div class="column is-max-desktop has-text-centered" style="padding: 0.5em">
+                <h1 class="title is-4 publication-title" style="margin-bottom:0rem">
+                  <strong>ACM Multimedia 2022</strong>
+                </h1>
+              </div>
+            </div>
+
+            <div class="column has-text-centered" style="margin-top: 0; margin-bottom: 0;">
+              <div class="publication-links">
+                <div class="btn-group btn-group-sm main-btn-group">
+                  <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2112.01759"><span class="button is-normal">
+                      <span class="icon"><i class="ai ai-arxiv"></i></span>&nbsp;&nbsp;
+                      arXiv
+                    </span></a>
+                  <span class="btn-separator">|</span>
+                  <a target="_blank" rel="noopener noreferrer" href="data/supp.pdf"><span class="button is-normal">
+                      <span class="icon"><i class="fas fa-file-pdf"></i></span>&nbsp;&nbsp;
+                      Supp
+                    </span></a>
+                  <span class="btn-separator">|</span>
+                  <a target="_blank" rel="noopener noreferrer" href="https://youtu.be/c3Yx2nGvi8o"><span class="button is-normal">
+                      <span class="icon"><i class="fab fa-youtube"></i></span>&nbsp;&nbsp;
+                      Video
+                    </span></a>
+                  <span class="btn-separator">|</span>
+                  <a target="_blank" rel="noopener noreferrer" href="https://github.com/cwchenwang/NeRF-SR"><span class="button is-normal">
+                      <span class="icon"><i class="fab fa-github"></i></span>&nbsp;&nbsp;
+                      Code
+                    </span></a>
+                  <span class="btn-separator">|</span>
+                  <a href="#BibTeX"><span class="button is-normal">
+                      <span class="icon"><i class="fas fa-quote-right"></i></span>&nbsp;&nbsp;
+                      BibTeX
+                    </span></a>
                 </div>
-        </div>
-
-
-
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                <h3>
-                    Abstract
-                </h3>
-                <p class="text-justify">
-                    We present NeRF-SR, a solution for high-resolution (HR) novel view synthesis with mostly low-resolution (LR) inputs. Our method is built upon Neural Radiance Fields (NeRF) \cite{mildenhall2020nerf} that predicts per-point density and color with a multi-layer perceptron. While producing images at arbitrary scales, NeRF struggles with resolutions that go beyond observed images. Our key insight is that NeRF benefits from 3D consistency, which means an observed pixel absorbs information from nearby views. We first exploit it by a super-sampling strategy that shoots multiple rays at each image pixel, which further enforces multi-view constraint at a sub-pixel level. Then, we show that NeRF-SR can further boost the performance of super-sampling by a refinement network that leverages the estimated depth at hand to hallucinate details from related patches on an HR reference image. Experiment results demonstrate that NeRF-SR generates high-quality results for novel view synthesis at HR on both synthetic and real-world datasets.
-                </p>
-                <image src="img/pipeline.png" class="img-responsive" alt="overview">
+              </div>
             </div>
+          </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sidebar Table of Contents -->
+  <nav id="toc-sidebar">
+    <h4 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; font-weight: 700; color: #333;">Content</h4>
+    <ul>
+      <li><a href="#overview" class="toc-link">Overview</a></li>
+      <li><a href="#abstract" class="toc-link">Abstract</a></li>
+      <li><a href="#comparisons" class="toc-link">Comparisons</a></li>
+      <li><a href="#video" class="toc-link">Video</a></li>
+      <li><a href="#BibTeX" class="toc-link">BibTeX</a></li>
+    </ul>
+  </nav>
+  <style>
+    #toc-sidebar {
+      position: fixed;
+      top: 50%;
+      left: 120px;
+      transform: translateY(-50%);
+      max-width: 200px;
+      background: transparent;
+      border: none;
+      padding: 1rem;
+      z-index: 1000;
+    }
+
+    #toc-sidebar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #toc-sidebar li {
+      margin-bottom: 0.4rem;
+    }
+
+    #toc-sidebar .toc-link {
+      text-decoration: none;
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      display: block;
+      padding: 2px 0;
+      transition: color 0.2s;
+    }
+
+    #toc-sidebar .toc-link:hover,
+    #toc-sidebar .toc-link.active {
+      color: #3273dc;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1400px) {
+      #toc-sidebar {
+        display: none;
+      }
+    }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var tocLinks = document.querySelectorAll('.toc-link');
+      var sections = [];
+      tocLinks.forEach(function (link) {
+        var id = link.getAttribute('href').substring(1);
+        var el = document.getElementById(id);
+        if (el) sections.push({ id: id, el: el, link: link });
+      });
+      window.addEventListener('scroll', function () {
+        // A section becomes the current one when its top passes a line 120 px below the top of the window.
+        // Over the last 300 px of scrolling the line moves down to the bottom of the window, so that the
+        // sections at the end of the page (BibTeX), which can never scroll up to 120 px, still get their turn, in order.
+        var line = 120;
+        var rest = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+        if (rest < 300) line += (window.innerHeight - line) * (1 - Math.max(rest, 0) / 300);
+        var scrollPos = window.scrollY + line;
+        var current = sections[0];
+        for (var i = 0; i < sections.length; i++) {
+          if (sections[i].el.offsetTop <= scrollPos) {
+            current = sections[i];
+          }
+        }
+        tocLinks.forEach(function (l) { l.classList.remove('active'); });
+        if (current) current.link.classList.add('active');
+      });
+    });
+  </script>
 
 
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                <h3>
-                    Video
-                </h3>
-                <div class="text-center">
-                    <div style="position:relative;padding-top:56.25%;">
-                        <iframe src="https://www.youtube.com/embed/c3Yx2nGvi8o" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
-                    </div>
-                </div>
+  <!-- Overview figure -->
+  <section class="hero teaser" id="overview" style="padding-top: 1em;">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column">
+          <img src="img/overview.png"
+            alt="NeRF-SR overview: (a) super-sampling splits each low-resolution pixel into s by s sub-pixel rays and renders a high-resolution novel view; (b) a patch-based refinement network takes a patch of that view and relevant patches found on one high-resolution reference image by depth warping, and outputs the refined patch"
+            class="teaser-image" style="mix-blend-mode: normal;">
+          <div class="content has-text-justified">
+            <p>
+              NeRF-SR renders high-resolution novel views from low-resolution inputs. (a) Super-sampling shoots
+              s &times; s rays through each low-resolution pixel, enforcing multi-view constraints at the sub-pixel
+              level. (b) A refinement network adds the missing details from relevant patches of one
+              high-resolution reference image.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paper abstract -->
+  <section class="section hero" id="abstract" style="padding-top: 1.5rem; padding-bottom: 0.5rem;">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              We present NeRF-SR, a solution for high-resolution (HR) novel view synthesis with mostly low-resolution
+              (LR) inputs. Our method is built upon Neural Radiance Fields (NeRF) that predicts per-point density and
+              color with a multi-layer perceptron. While producing images at arbitrary scales, NeRF struggles with
+              resolutions that go beyond observed images. Our key insight is that NeRF benefits from 3D consistency,
+              which means an observed pixel absorbs information from nearby views. We first exploit it by a
+              super-sampling strategy that shoots multiple rays at each image pixel, which further enforces multi-view
+              constraint at a sub-pixel level. Then, we show that NeRF-SR can further boost the performance of
+              super-sampling by a refinement network that leverages the estimated depth at hand to hallucinate details
+              from related patches on an HR reference image. Experiment results demonstrate that NeRF-SR generates
+              high-quality results for novel view synthesis at HR on both synthetic and real-world datasets.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End paper abstract -->
+
+  <section class="section hero" id="comparisons" style="padding-bottom: 0.5rem;">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column">
+          <h2 class="title is-3">Comparisons</h2>
+          <div class="comparison-controls-row">
+            <div class="method-pill-group">
+              <div class="method-pill active" data-method="nerf">NeRF</div>
+              <div class="method-pill" data-method="nerf_bi">NeRF-Bi</div>
+              <div class="method-pill" data-method="nerf_liif">NeRF-Liif</div>
+              <div class="method-pill" data-method="nerf_swin">NeRF-Swin</div>
+              <span class="method-pill-label">vs. NeRF-SR (Ours)</span>
             </div>
-        </div>
-            
-
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                <h3>
-                    Results
-                </h3>
-                <p class="text-justify">
-                    NeRF-SR find sub-pixel level correspondence through super-sampling, which means missing details in the input can be found from other views that lie in the neighboring region in 3D space. Vanilla NeRF and bicubic produces blurry results. NeRF-SR relies purely on the input images of the scene and doesn't require any external priors.
-                </p>                
-                <br>
-                <video id="v0" width="100%" autoplay loop muted controls>
-                    <source src="img/comparison.mp4" type="video/mp4" />
-                </video>
-                <image src="img/blender.png" class="img-responsive" alt="blender"></image>
-                <image src="img/llff.png" class="img-responsive" alt="llff"></image>
-                <br>
+            <button class="play-toggle-button" id="compare_toggle_play" aria-label="Pause the comparison videos">&#10074;&#10074;</button>
+          </div>
+          <div class="compare-grid">
+            <div class="video-compare" data-src="video/lego/pair_{method}_vs_nerfsr.mp4">
+              <video src="video/lego/pair_nerf_vs_nerfsr.mp4" autoplay loop muted playsinline preload="auto" aria-label="Lego: baseline and NeRF-SR"></video><canvas></canvas>
             </div>
+            <div class="video-compare" data-src="video/hotdog/pair_{method}_vs_nerfsr.mp4">
+              <video src="video/hotdog/pair_nerf_vs_nerfsr.mp4" autoplay loop muted playsinline preload="auto" aria-label="Hotdog: baseline and NeRF-SR"></video><canvas></canvas>
+            </div>
+            <div class="video-compare" data-src="video/mic/pair_{method}_vs_nerfsr.mp4">
+              <video src="video/mic/pair_nerf_vs_nerfsr.mp4" autoplay loop muted playsinline preload="auto" aria-label="Mic: baseline and NeRF-SR"></video><canvas></canvas>
+            </div>
+            <div class="video-compare" data-src="video/leaves/pair_{method}_vs_nerfsr.mp4">
+              <video src="video/leaves/pair_nerf_vs_nerfsr.mp4" autoplay loop muted playsinline preload="auto" aria-label="Leaves: baseline and NeRF-SR"></video><canvas></canvas>
+            </div>
+            <div class="video-compare" data-src="video/horns/pair_{method}_vs_nerfsr.mp4">
+              <video src="video/horns/pair_nerf_vs_nerfsr.mp4" autoplay loop muted playsinline preload="auto" aria-label="Horns: baseline and NeRF-SR"></video><canvas></canvas>
+            </div>
+            <div class="video-compare" data-src="video/flower/pair_{method}_vs_nerfsr.mp4">
+              <video src="video/flower/pair_nerf_vs_nerfsr.mp4" autoplay loop muted playsinline preload="auto" aria-label="Flower: baseline and NeRF-SR"></video><canvas></canvas>
+            </div>
+          </div>
+          <div class="content has-text-justified">
+            <p>
+              NeRF-SR finds sub-pixel correspondences through
+              super-sampling, so details missing in one input view are recovered from neighboring views.
+              All videos are 4&times; super-resolution; the real scenes in the bottom row also use the refinement network.
+            </p>
+          </div>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                <h3>
-                    Citation
-                </h3>
-                <div class="form-group col-md-10 col-md-offset-1">
-                    <textarea id="bibtex" class="form-control" readonly>
+  <section class="section hero" id="video" style="padding-bottom: 0.5rem;">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Video</h2>
+          <div class="video-frame">
+            <iframe src="https://www.youtube.com/embed/c3Yx2nGvi8o" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--BibTex citation -->
+  <section class="section" id="BibTeX" style="padding-bottom: 10px">
+    <div class="container is-max-desktop content has-text-justified">
+      <h2 class="title is-3 has-text-centered">BibTeX</h2>
+      <pre style="white-space: pre-wrap; word-wrap: break-word; overflow-x: hidden;"><code>
 @article{wang2021nerf-sr,
-    title={NeRF-SR: High-Quality Neural Radiance Fields 
-            using Super-Sampling},
-    author={Chen Wang and Xian Wu and 
-            Yuan-Chen Guo and Song-Hai Zhang and 
-            Yu-Wing Tai and Shi-Min Hu},
-    journal={arXiv},
-    year={2021}
-}</textarea>
-            </div>
-        </div>
+  title={NeRF-SR: High-Quality Neural Radiance Fields using Super-Sampling},
+  author={Chen Wang and Xian Wu and Yuan-Chen Guo and Song-Hai Zhang and Yu-Wing Tai and Shi-Min Hu},
+  journal={arXiv},
+  year={2021}
+}
+  </code></pre>
     </div>
+  </section>
+  <!--End BibTex citation -->
 
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                <h3>
-                    Acknowledgement
-                </h3>
-                <p class="text-justify">      
-                The website template was borrowed from <a href="http://mgharbi.com/">Michaël Gharbi</a> and <a href="https://bmild.github.io/">Ben Mildenhall</a>.
-                </p>
-            </div>
+  <footer class="footer" style="background-color: rgb(253, 250, 244);">
+    <hr style="border: none; border-top: 1px solid #ddd; margin: 0 0 1.5rem 0; width: 100%;">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template"
+                target="_blank">Academic Project Page Template</a> which was adopted from the <a
+                href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              You are free to borrow the source code of this website, we just ask that you link back to this page in the
+              footer. This website is licensed under a <a rel="license"
+                href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+                Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+
+          </div>
         </div>
+      </div>
     </div>
+  </footer>
+
 </body>
+
 </html>

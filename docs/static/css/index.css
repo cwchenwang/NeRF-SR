@@ -1,0 +1,603 @@
+body {
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+}
+
+html,
+body {
+  font-size: 16px;
+  background-color: rgb(253, 250, 244);
+}
+
+.hero-body {
+  padding-bottom: 0;
+}
+
+
+.footer .icon-link {
+  font-size: 20px;
+  color: #000;
+}
+
+.footer {
+  font-size: 0.9em;
+  padding: 1.5em;
+}
+
+.link-block a {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.dnerf {
+  font-variant: small-caps;
+}
+
+
+.teaser .hero-body {
+  padding-top: 0;
+  padding-bottom: 3rem;
+}
+
+.teaser {
+  font-family: 'Google Sans', sans-serif;
+}
+
+
+.publication-title {}
+
+.publication-banner {
+  max-height: parent;
+
+}
+
+.publication-links {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.publication-banner video {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  object-fit: fit;
+}
+
+.publication-header .hero-body {}
+
+.publication-title {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.publication-authors {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.publication-venue {
+  color: #555;
+  width: fit-content;
+  font-weight: bold;
+}
+
+.publication-awards {
+  color: #ff3860;
+  width: fit-content;
+  font-weight: bolder;
+}
+
+.publication-authors {}
+
+.publication-authors a {
+  color: hsl(204, 86%, 53%) !important;
+}
+
+.publication-authors a:hover {
+  text-decoration: underline;
+}
+
+.author-block {
+  display: inline-block;
+}
+
+.publication-banner img {}
+
+.publication-authors {
+  /*color: #4286f4;*/
+}
+
+.publication-video {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%;
+
+  overflow: hidden;
+  border-radius: 10px !important;
+}
+
+.publication-video iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.publication-body img {}
+
+.results-carousel {
+  overflow: hidden;
+}
+
+.results-carousel .item {
+  margin: 5px;
+  overflow: hidden;
+  padding: 20px;
+  font-size: 0;
+}
+
+.results-carousel video {
+  margin: 0;
+}
+
+.slider-pagination .slider-page {
+  background: #000000;
+}
+
+.eql-cntrb {
+  font-size: smaller;
+}
+
+.comparison-question {
+  margin-bottom: 1.5rem;
+}
+
+.comparison-question-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  gap: 2rem;
+}
+
+.comparison-question-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  font-family: 'Google Sans', sans-serif;
+}
+
+.comparison-question-image {
+  flex-shrink: 0;
+  width: 180px;
+  height: auto;
+  display: block;
+}
+
+.comparison-question-description {
+  max-width: 500px;
+  font-size: 1.0rem;
+  line-height: 1.6;
+}
+
+.comparison-question-description .highlight {
+  text-decoration: underline;
+}
+
+.comparison-options {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.comparison-option {
+  flex: 1;
+  min-width: 150px;
+  text-align: center;
+}
+
+.comparison-option-number {
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  font-family: 'Google Sans', sans-serif;
+}
+
+.comparison-option img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.comparison-option video {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-group {
+  background-color: transparent;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 0.1em;
+  margin-top: 0.1em;
+  padding: 0.5em;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.btn-separator {
+  color: #ccc;
+  font-size: 18px;
+  line-height: 40px;
+  user-select: none;
+}
+
+.navbar .btn-group {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+.button {
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.0);
+  border: 0;
+  border-radius: 100px;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.0);
+  border-width: 0.5px;
+  box-sizing: border-box;
+  color: #000000;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 16px;
+  justify-content: center;
+  line-height: 20px;
+  max-width: 480px;
+  min-height: 40px;
+  min-width: 0px;
+  overflow: hidden;
+  padding: 0px;
+  padding-left: 20px;
+  padding-right: 20px;
+  margin-left: 5px;
+  margin-right: 5px;
+  text-align: center;
+  touch-action: manipulation;
+  transition: background-color 0.167s cubic-bezier(0.4, 0, 0.2, 1) 0s, box-shadow 0.167s cubic-bezier(0.4, 0, 0.2, 1) 0s, color 0.167s cubic-bezier(0.4, 0, 0.2, 1) 0s;
+  user-select: none;
+  -webkit-user-select: none;
+  vertical-align: middle;
+}
+
+.button:hover,
+.button:focus {
+  background-color: #f4f4f4;
+  border-style: solid;
+  border-color: #fff6f6;
+  border-width: 0.5px;
+}
+
+.main-btn-group .button {
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.main-btn-group .button:hover,
+.main-btn-group .button:focus {
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background-color: rgba(214, 214, 214, 0.375);
+  border-color: #ffffff;
+}
+
+.main-btn-group .button.active {
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: white;
+  background-color: rgba(126, 126, 126, 0.375);
+  border-color: #efefef;
+}
+
+/* Video comparison styles */
+.video-compare-container {
+  margin: 0 auto;
+  position: relative;
+  display: block;
+  line-height: 0;
+}
+
+.video-compare-container .video {
+  width: 100%;
+  height: auto;
+  position: relative;
+  top: 0;
+  left: 0;
+}
+
+.video-compare-container .videoMerge {
+  position: relative;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  display: block;
+  margin: 0 auto;
+  background-size: cover;
+  cursor: ew-resize;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  gap: 10px;
+}
+
+.tab {
+  flex-grow: 0;
+  text-align: center;
+  cursor: pointer;
+  padding: 10px 30px;
+  background-color: #f0f0f0;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  transition: background-color 0.3s, border-color 0.3s;
+  font-family: 'Google Sans', sans-serif;
+  font-weight: 500;
+}
+
+.tab:hover {
+  background-color: #e0e0e0;
+}
+
+.tab.active {
+  background-color: #fff;
+  border-color: #007bff;
+  color: #007bff;
+}
+
+.method-pill-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  margin-top: 20px;
+  background-color: rgba(249, 249, 249, 0.9);
+  border-radius: 14px;
+  box-shadow: rgba(0, 0, 0, 0.12) 0px 0px 12px;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.comparison-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.comparison-controls-row .method-pill-group {
+  margin: 0;
+}
+
+.play-toggle-button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #007bff;
+  background-color: #fff;
+  color: #007bff;
+  font-family: 'Google Sans', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: rgba(0, 0, 0, 0.08) 0px 2px 8px;
+}
+
+.play-toggle-button:hover {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.method-pill {
+  cursor: pointer;
+  padding: 5px 12px;
+  border-radius: 10px;
+  background-color: transparent;
+  color: #333;
+  font-family: 'Google Sans', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.method-pill-label {
+  color: #007bff;
+  font-family: 'Google Sans', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  padding-left: 8px;
+  padding-right: 6px;
+}
+
+.method-pill:hover {
+  background-color: #f0f0f0;
+  border-color: #e0e0e0;
+}
+
+.method-pill.active {
+  background-color: #fff;
+  border-color: #007bff;
+  color: #007bff;
+  box-shadow: rgba(0, 0, 0, 0.08) 0px 4px 12px;
+}
+
+.image-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+
+.image-wrapper {
+  margin: 0 10px;
+  text-align: center;
+  flex: 0 1 auto;
+  max-width: 48%;
+}
+
+.image-wrapper .video-compare-container {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .image-row {
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .image-wrapper {
+    margin: 10px 0;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+/* GECO additions */
+.accent-underlined {
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.08em;
+}
+
+.teaser-image {
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+  /* the figures have a white background: multiply makes white take the page colour */
+  mix-blend-mode: multiply;
+}
+
+/* images and videos with a white background: multiply makes white take the page colour */
+.blend-white {
+  mix-blend-mode: multiply;
+}
+
+/* split-view comparison: NeRF left of the divider, NeRF-SR right of it */
+.compare-row {
+  display: flex;
+  gap: 0;
+  margin: 0 auto;
+}
+
+.video-compare {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.video-compare {
+  position: relative;
+}
+
+/* kept in the layout (not display: none), because some browsers do not decode hidden videos */
+.video-compare video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.video-compare canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: ew-resize;
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 600px) {
+  .compare-row {
+    flex-direction: column;
+  }
+}
+
+/* A Bulma hero is a column flexbox and the container has auto side margins, so the container
+   shrinks to its content; a section that holds only an iframe would collapse to a few pixels. */
+.section.hero > .container {
+  width: 100%;
+}
+
+.video-frame {
+  position: relative;
+  padding-top: 56.25%;
+}
+
+.video-frame iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 8px;
+}
+
+/* baseline comparison (controls as on the tttLRM page): three split views per row */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px auto 18px;
+}
+
+@media (max-width: 900px) {
+  .compare-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-controls-row .method-pill-group {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .method-pill {
+    padding: 4px 9px;
+  }
+}
+
+/* The overview section has no side padding, so Bulma's negative column
+   margins made the page scroll sideways by 12px on phones. */
+@media (max-width: 768px) {
+  .hero.teaser .columns {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
